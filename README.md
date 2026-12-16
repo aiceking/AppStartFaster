@@ -16,7 +16,7 @@
 ![](https://github.com/NoEndToLF/AppStartFaster/blob/master/DemoImage/demo2.jpg)
 
 ## 更新日志
-#### v2.5.2
+#### v2.5.3
 - 混淆优化
 
 #### v2.5.1
