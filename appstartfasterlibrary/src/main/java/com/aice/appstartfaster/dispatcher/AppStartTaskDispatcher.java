@@ -112,6 +112,9 @@ public class AppStartTaskDispatcher {
 
     // Print the sorted task order
     private void printSortTask() {
+        if (!isShowLog) {
+            return;
+        }
         StringBuilder sb = new StringBuilder();
         sb.append("Current task execution order: ");
         for (int i = 0; i < mSortTaskList.size(); i++) {
@@ -151,7 +154,9 @@ public class AppStartTaskDispatcher {
 
     // Mark a task as finished
     public void markAppStartTaskFinish(AppStartTask appStartTask) {
-        AppStartTaskLogUtil.showLog(isShowLog, "Task finished: " + appStartTask.getClass().getSimpleName());
+        if (isShowLog) {
+            AppStartTaskLogUtil.showLog(true, "Task finished: " + appStartTask.getClass().getSimpleName());
+        }
         if (ifNeedWait(appStartTask)) {
             mCountDownLatch.countDown();
         }

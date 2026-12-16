@@ -19,8 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
-# 仅对实际被引用的启动任务保留类名：
-# 1. 未使用的 AppStartTask 子类仍可被 R8 正常移除（allowshrinking）
-# 2. 阻止 R8 将不同 AppStartTask 子类合并为同一个 Class，避免触发 Duplicate task 异常
-# 3. 保留任务类名可读性，便于排查启动耗时与异常日志；内部成员仍允许正常混淆与内联优化
--keepnames class * extends com.aice.appstartfaster.task.AppStartTask
+# 仅保护实际被引用的 AppStartTask 子类不被合并，同时允许裁剪与改名混淆：
+# 1. allowshrinking：未使用的 AppStartTask 子类仍可被 R8 正常移除
+# 2. 未加 allowoptimization：阻止 R8 将不同 AppStartTask 子类横向合并为同一个 Class，避免触发 Duplicate task 异常
+# 3. allowobfuscation：允许 R8 混淆任务类名，避免在宿主 Release DEX 中明文暴露业务任务类名；内部成员仍正常混淆与内联
+-keep,allowshrinking,allowobfuscation class * extends com.aice.appstartfaster.task.AppStartTask
